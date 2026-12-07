@@ -1,0 +1,40 @@
+name: Construir Aplicativo Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [principal]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Extrair projeto
+        run: unzip LOVAI_AO_SENHOR_ANDROID_PROJECT.zip
+
+      - name: Construir APK
+        run: gradle -p lovai_app assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LOVAI-AO-SENHOR-APK
+          path: lovai_app/app/build/outputs/apk/debug/app-debug.apk
