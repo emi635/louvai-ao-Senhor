@@ -3,7 +3,7 @@ name: Construir Aplicativo Android
 on:
   workflow_dispatch:
   push:
-    branches: [principal]
+    branches: [main]
 
 permissions:
   contents: read
