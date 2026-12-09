@@ -3,7 +3,8 @@ name: Construir Aplicativo Android
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -28,12 +29,12 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extrair projeto
-       run: unzip LOVAI_AO_SENHOR_ANDROID_PROJECT-1.zip
+        run: unzip -o LOVAI_AO_SENHOR_ANDROID_PROJECT-1.zip
 
       - name: Construir APK
         run: gradle -p lovai_app assembleDebug
 
-      - name: Guardar APK
+      - name: Guardar aplicativo
         uses: actions/upload-artifact@v4
         with:
           name: LOVAI-AO-SENHOR-APK
