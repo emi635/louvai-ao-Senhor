@@ -28,7 +28,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extrair projeto
-        run: unzip LOVAI_AO_SENHOR_ANDROID_PROJECT.zip
+       run: unzip LOVAI_AO_SENHOR_ANDROID_PROJECT-1.zip
 
       - name: Construir APK
         run: gradle -p lovai_app assembleDebug
